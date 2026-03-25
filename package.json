@@ -1,0 +1,29 @@
+{
+	"name": "kafka",
+	"version": "1.0.0",
+	"description": "",
+	"main": "index.ts",
+	"scripts": {
+		"test": "echo \"Error: no test specified\" && exit 1",
+		"infra:start": "docker compose -p kafka up -d",
+		"infra:stop": "docker compose -p kafka down",
+		"typecheck": "tsc --noEmit",
+		"build": "tsc -p tsconfig.json",
+		"topic:create": "node --import tsx topic.ts",
+		"producer:send": "node --import tsx producer.ts",
+		"consumer:run": "node --import tsx consumer.ts"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"type": "commonjs",
+	"devDependencies": {
+		"@types/node": "^25.5.0",
+		"tsx": "^4.20.6",
+		"typescript": "^5.9.3"
+	},
+	"dependencies": {
+		"dotenv": "^16.6.1",
+		"kafkajs": "^2.2.4"
+	}
+}
